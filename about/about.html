@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>О проекте - Оранжерея</title>
+    <meta name="description" content="Узнайте больше о проекте Оранжерея и нашей миссии." />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="../assets/logos/logo.png" />
+    <link rel="stylesheet" href="../assets/css/style.css" />
+    <style>
+        .about-page-wrapper {
+            background-color: #F9F8F6;
+            margin: 0;
+            padding: 0;
+            width: 100%;
+        }
+
+        .about-page-container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 0;
+        }
+
+        .about-hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            margin-bottom: 60px;
+        }
+
+        .about-hero-text h1 {
+            font-size: 4.2rem;
+            font-weight: 700;
+            color: var(--primary-green, #2B5233);
+            margin: 0 0 16px 0;
+            letter-spacing: -0.03em;
+        }
+
+        .about-hero-text p {
+            font-size: 1.15rem;
+            color: #4a544d;
+            margin: 0;
+        }
+
+        .about-images-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .about-images-wrapper img {
+            width: 100%;
+            height: auto;
+            border-radius: 12px;
+            object-fit: cover;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.06);
+        }
+
+        /* Enforce matching visual heights based on provided natural aspect ratios */
+        .about-img-1 {
+            aspect-ratio: 796 / 883;
+        }
+
+        .about-img-2 {
+            aspect-ratio: 807 / 872;
+        }
+
+        .about-content-box {
+            background-color: #F2EFE9;
+            border-radius: 20px;
+            padding: 60px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.02);
+            margin-bottom: 80px;
+        }
+
+        .about-content-box p {
+            font-size: 1.05rem;
+            line-height: 1.7;
+            color: #2b332d;
+            margin-bottom: 24px;
+            text-align: justify;
+        }
+
+        .about-content-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        @media(max-width: 900px) {
+            .about-hero {
+                grid-template-columns: 1fr;
+            }
+            .about-content-box {
+                padding: 40px 30px;
+            }
+        }
+    </style>
+</head>
+
+<body style="background-color: #F9F8F6; margin: 0;">
+
+    <header class="site-header">
+        <div class="container header-container">
+            <div class="logo">
+                <img src="../assets/logos/logo.png" alt="Оранжерея Логотип" style="width: 28px; height: auto;" />
+                <div class="logo-text">
+                    <h3>Оранжерея</h3>
+                    <p class="subtitle">Энциклопедия комнатных растений</p>
+                </div>
+            </div>
+            <nav class="nav">
+                <a href="../index.html">Главная</a>
+                <div class="nav-dropdown">
+                    <div class="dropdown-trigger">Категории <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></div>
+                    <div class="nav-dropdown-content">
+                        <a href="../categories/flowers.html">Цветущие</a>
+                        <a href="../categories/plants.html">Декоративно-лиственные</a>
+                        <a href="../categories/cactus.html">Кактусы и суккуленты</a>
+                        <a href="../categories/trees.html">Плодовые</a>
+                    </div>
+                </div>
+                <a href="#" style="color: var(--primary-green, #2B5233); font-weight: 600;">О проекте</a>
+            </nav>
+            <div class="search-bar">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#999" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="text" placeholder="Поиск растений...">
+            </div>
+        </div>
+    </header>
+
+    <main class="about-page-wrapper">
+        <div class="about-page-container">
+            
+            <section class="about-hero">
+                <div class="about-hero-text">
+                    <h1>О проекте</h1>
+                    <p>Узнай о нас больше.</p>
+                </div>
+                <div class="about-images-wrapper">
+                    <img src="../assets/images/about1.jpg" alt="Мастер Оранжереи" class="about-img-1" />
+                    <img src="../assets/images/about2.jpg" alt="Авторы Оранжереи" class="about-img-2" />
+                </div>
+            </section>
+
+            <section class="about-content-box">
+                <p>Сайт «Оранжерея» представляет собой тематический веб-ресурс, функционирующий в формате структурированного каталога-энциклопедии комнатных растений. Основная задача проекта — предоставить пользователю возможность точной идентификации растения и получить исчерпывающие инструкции по уходу за ним.</p>
+                
+                <p>Проект ориентирован на широкую аудиторию: от начинающих цветоводов, делающих первые шаги в уходе за растениями, до опытных коллекционеров, заинтересованных в глубокой, научно достоверной информации о редких сортах и специфических условиях содержания. Также ресурс учитывает потребности тех, кто выбирает растение в подарок: для них предусмотрены удобные фильтры по ключевым параметрам (освещение, безопасность для животных, уровень сложности ухода).</p>
+                
+                <p>Почему стоит доверять «Оранжерее»? В основе контента — проверенные данные, латинские названия таксонов, макрофотографии и ссылки на авторитетные источники. Интерфейс сайта выполнен в стиле минимализма с природными акцентами, что создаёт атмосферу уюта, но не перегружает восприятие. Древовидная структура навигации позволяет быстро перемещаться между разделами, находить нужную информацию без лишних кликов.</p>
+                
+                <p>Мы создаём ресурс, который помогает превратить заботу о растениях из источника тревог в источник радости и знаний.</p>
+                
+                <p>Сайт не является коммерческой платформой и не осуществляет прямых продаж. Весь контент носит ознакомительный и методический характер, подготовлен на основе профильной литературы и практического опыта цветоводов.</p>
+            </section>
+            
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-col brand">
+                <div class="logo">
+                    <img src="../assets/logos/logo2.png" alt="Оранжерея Логотип" style="width: 28px; height: auto;" />
+                    <div class="logo-text">
+                        <h3>Оранжерея</h3>
+                        <p class="subtitle">Энциклопедия комнатных растений</p>
+                    </div>
+                </div>
+                <p class="footer-desc">Ваш надежный помощник в мире комнатного садоводства. Изучайте, выращивайте и наслаждайтесь красотой растений.</p>
+            </div>
+            <div class="footer-col links">
+                <h4>Категории</h4>
+                <a href="../categories/flowers.html">Цветущие</a>
+                <a href="../categories/plants.html">Декоративно-лиственные</a>
+                <a href="../categories/cactus.html">Кактусы и суккуленты</a>
+                <a href="../categories/trees.html">Плодовые</a>
+            </div>
+            <div class="footer-col contacts">
+                <h4>Контакты</h4>
+                <a href="mailto:info@orangereya.ru">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                        <polyline points="22,6 12,13 2,6"></polyline>
+                    </svg>
+                    info@orangereya.ru
+                </a>
+                <a href="#">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="22" y1="2" x2="11" y2="13"></line>
+                        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                    </svg>
+                    @orangereya_bot
+                </a>
+                <div class="socials">
+                    <a href="#">
+                        <svg width="32" height="32" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="10" y="10" width="80" height="80" rx="22"></rect>
+                            <circle cx="50" cy="50" r="20"></circle>
+                            <circle cx="74" cy="26" r="6" stroke="none" fill="currentColor"></circle>
+                        </svg>
+                    </a>
+                    <a href="#">
+                        <svg width="32" height="32" viewBox="0 0 100 100">
+                            <rect x="0" y="20" width="100" height="60" rx="15" fill="currentColor" />
+                            <polygon points="40,35 68,50 40,65" fill="#2B5233" />
+                        </svg>
+                    </a>
+                    <a href="#">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="m9.489.004.729-.003h3.564l.73.003.914.01.433.007.418.011.403.014.388.016.374.021.36.025.345.03.333.033c1.74.196 2.933.616 3.833 1.516.9.9 1.32 2.092 1.516 3.833l.034.333.029.346.025.36.02.373.025.588.012.41.013.644.009.915.004.98-.001 3.313-.003.73-.01.914-.007.433-.011.418-.014.403-.016.388-.021.374-.025.36-.03.345-.033.333c-.196 1.74-.616 2.933-1.516 3.833-.9.9-2.092 1.32-3.833 1.516l-.333.034-.346.029-.36.025-.373.02-.588.025-.41.012-.644.013-.915.009-.98.004-3.313-.001-.73-.003-.914-.01-.433-.007-.418-.011-.403-.014-.388-.016-.374-.021-.36-.025-.345-.03-.333-.033c-1.74-.196-2.933-.616-3.833-1.516-.9-.9-1.32-2.092-1.516-3.833l-.034-.333-.029-.346-.025-.36-.02-.373-.025-.588-.012-.41-.013-.644-.009-.915-.004-.98.001-3.313.003-.73.01-.914.007-.433.011-.418.014-.403.016-.388.021-.374.025-.36.03-.345.033-.333c.196-1.74.616-2.933 1.516-3.833.9-.9 2.092-1.32 3.833-1.516l.333-.034.346-.029.36-.025.373-.02.588-.025.41-.012.644-.013.915-.009ZM6.79 7.3H4.05c.13 6.24 3.25 9.99 8.72 9.99h.31v-3.57c2.01.2 3.53 1.67 4.14 3.57h2.84c-.78-2.84-2.83-4.41-4.11-5.01 1.28-.74 3.08-2.54 3.51-4.98h-2.58c-.56 1.98-2.22 3.78-3.8 3.95V7.3H10.5v6.92c-1.6-.4-3.62-2.34-3.71-6.92Z" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Оранжерея. Все права защищены.</p>
+        </div>
+    </footer>
+
+</body>
+
+</html>

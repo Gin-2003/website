@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Алоэ — Оранжерея</title>
+    <meta name="description"
+        content="Подробный уход за Алоэ: освещение, полив, температура, грунт и целебные свойства." />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="../assets/logos/logo.png" />
+    <link rel="stylesheet" href="../assets/css/style.css" />
+    
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        /* ── LUXURY EDITORIAL PAGE LAYOUT ── */
+        .editorial-page {
+            background-color: #F9F8F6;
+            color: #1c211d;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            padding-bottom: 120px;
+            padding-top: 1px; 
+            letter-spacing: -0.01em;     
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .ed-container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* ── HERO SECTION ── */
+        .ed-hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            padding: 100px 0 80px;
+            align-items: center;
+        }
+
+        .ed-hero-content .breadcrumbs {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: #7b887e;
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+
+        .ed-hero-content h1 {
+            font-size: 4.2rem;
+            line-height: 1.05;
+            font-weight: 700;
+            color: #122116;
+            margin: 0 0 28px;
+            letter-spacing: -0.03em;
+        }
+
+        .ed-hero-content p {
+            font-size: 1.15rem;
+            line-height: 1.65;
+            color: #4a544d;
+            max-width: 480px;
+            margin: 0;
+        }
+
+        .ed-hero-images {
+            position: relative;
+            height: 540px;
+            width: 100%;
+        }
+
+        .ed-img-main {
+            width: 100%;
+            height: 100%;
+            border-radius: 12px;
+            object-fit: cover;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.08);
+            transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+            display: block;
+        }
+
+        .ed-img-main:hover {
+            transform: scale(1.02) translateY(-5px);
+        }
+
+        /* ── MAIN CONTENT GRID ── */
+        .ed-main {
+            display: grid;
+            grid-template-columns: 180px 1fr;
+            gap: 100px;
+            margin-top: 20px;
+        }
+
+        /* ── SIDEBAR NAV ── */
+        .ed-sidebar {
+            position: sticky;
+            top: 140px;
+            align-self: start;
+            border-left: 1px solid rgba(0,0,0,0.06);
+            padding-left: 24px;
+        }
+
+        .ed-sidebar ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .ed-sidebar li {
+            margin-bottom: 20px;
+            font-size: 0.70rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: #8c978f;
+            font-weight: 600;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .ed-sidebar li:hover {
+            color: #122116;
+        }
+        
+        .ed-sidebar li.active {
+            color: #122116; 
+        }
+
+        .ed-sidebar li.active::before {
+            content: '';
+            position: absolute;
+            left: -25px; 
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background-color: var(--primary-green, #2B5233);
+        }
+
+        .ed-sidebar a {
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        /* ── SECTIONS ── */
+        .ed-section {
+            margin-bottom: 100px;
+            scroll-margin-top: 40px;
+        }
+
+        .ed-section-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .ed-section-header::before {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 1px;
+            background-color: #d1cfc7;
+            margin-right: 24px;
+        }
+
+        .ed-section-header h2 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #122116;
+            margin: 0;
+            letter-spacing: -0.02em;
+        }
+
+        /* ── CARDS & COMPONENTS ── */
+        .ed-white-box {
+            background-color: #ffffff;
+            border-radius: 16px;
+            padding: 50px;
+            box-sizing: border-box;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.02);
+            border: 1px solid rgba(0,0,0,0.03);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .ed-white-box:hover, .ed-stat-card:hover {
+            box-shadow: 0 20px 50px rgba(0,0,0,0.05);
+            transform: translateY(-4px);
+        }
+
+        .ed-white-box p {
+            margin: 0 0 24px 0;
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: #3b423e;
+        }
+        
+        .ed-white-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        .ed-split-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: start;
+        }
+
+        .ed-quote-box {
+            background-color: rgba(43, 82, 51, 0.04);
+            padding: 40px;
+            border-radius: 16px;
+            border-left: 4px solid var(--primary-green, #2B5233);
+            font-weight: 500;
+            color: #122116;
+            font-size: 1.05rem;
+            line-height: 1.7;
+        }
+
+        .ed-btn {
+            background-color: #ffffff;
+            padding: 20px 30px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            font-size: 0.95rem;
+            color: #122116;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+            border: 1px solid rgba(0,0,0,0.04);
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+        }
+
+        .ed-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            border-color: rgba(0,0,0,0.08);
+        }
+
+        .ed-icon-stroke {
+            color: var(--primary-green, #2B5233);
+        }
+
+        .ed-stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .ed-stat-card {
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.02);
+            border: 1px solid rgba(0,0,0,0.03);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .ed-stat-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: #8c978f;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .ed-stat-val {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: #122116;
+            letter-spacing: -0.02em;
+        }
+
+        .ed-list-styled {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .ed-list-item {
+            display: flex;
+            gap: 20px;
+            line-height: 1.7;
+            font-size: 1.05rem;
+            color: #3b423e;
+        }
+
+        .ed-list-num {
+            flex-shrink: 0;
+            width: 28px;
+            height: 28px;
+            background-color: #e5e4df;
+            color: #122116;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-top: 2px;
+        }
+
+        .ed-soil-img {
+            width: 100%;
+            height: 280px;
+            border-radius: 16px;
+            object-fit: cover;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+        }
+
+        .ed-white-cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        .ed-white-card {
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 16px;
+            font-size: 1.05rem;
+            line-height: 1.7;
+            color: #1c211d;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.02);
+            border: 1px solid rgba(0,0,0,0.03);
+            transition: transform 0.4s ease;
+        }
+        
+        .ed-white-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.05);
+        }
+
+        .ed-danger-box {
+            background-color: #ffffff;
+            border-radius: 16px;
+            padding: 50px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.02);
+            border: 1px solid rgba(200, 150, 150, 0.2);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .ed-danger-box:hover {
+            box-shadow: 0 20px 50px rgba(0,0,0,0.05);
+            transform: translateY(-4px);
+        }
+
+        .ed-danger-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            column-gap: 60px;
+            row-gap: 40px;
+        }
+
+        .ed-danger-item h4 {
+            color: #3b1d1d;
+            margin: 0 0 14px;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            letter-spacing: -0.01em;
+            font-weight: 700;
+        }
+
+        .ed-danger-icon {
+            color: #c96b6b;
+        }
+
+        .ed-danger-item p {
+            margin: 0;
+            font-size: 1rem;
+            color: #5c5353;
+            line-height: 1.6;
+        }
+
+        /* ── RESPONSIVE ── */
+        @media(max-width: 900px) {
+            .ed-hero, .ed-main, .ed-split-2, .ed-white-cards, .ed-danger-grid {
+                grid-template-columns: 1fr;
+            }
+            .ed-sidebar {
+                display: none;
+            }
+            .ed-img-main {
+                width: 100%;
+                height: 400px;
+            }
+            .ed-hero-images {
+                height: auto;
+            }
+        }
+    </style>
+</head>
+
+<body style="margin: 0; padding: 0;">
+
+    <header class="site-header">
+        <div class="container header-container">
+            <div class="logo">
+                <img src="../assets/logos/logo.png" alt="Оранжерея Логотип" style="width: 28px; height: auto;" />
+                <div class="logo-text">
+                    <h3>Оранжерея</h3>
+                    <p class="subtitle">Энциклопедия комнатных растений</p>
+                </div>
+            </div>
+            <nav class="nav">
+                <a href="../index.html">Главная</a>
+                <div class="nav-dropdown">
+                    <div class="dropdown-trigger">Категории <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></div>
+                    <div class="nav-dropdown-content">
+                        <a href="../categories/flowers.html">Цветущие</a>
+                        <a href="../categories/plants.html">Декоративно-лиственные</a>
+                        <a href="../categories/cactus.html">Кактусы и суккуленты</a>
+                        <a href="../categories/trees.html">Плодовые</a>
+                    </div>
+                </div>
+                <a href="../about/about.html">О проекте</a>
+            </nav>
+            <div class="search-bar">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#999" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="text" placeholder="Поиск растений...">
+            </div>
+        </div>
+    </header>
+
+    <main class="editorial-page">
+        <div class="ed-container">
+            <a href="../categories/cactus.html" class="ed-back-btn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                Назад к суккулентам
+            </a>
+            
+            <div class="ed-hero">
+                <div class="ed-hero-content">
+                    <div class="breadcrumbs">СУККУЛЕНТЫ • ALOE</div>
+                    <h1>Алоэ</h1>
+                    <p>Древовидный суккулент с мясистыми колючими листьями; ценится за выраженный лечебный сок.</p>
+                </div>
+                <div class="ed-hero-images">
+                    <img class="ed-img-main" src="../assets/images/Алоэ1.JPG" alt="Алоэ" />
+                </div>
+            </div>
+
+            <div class="ed-main">
+                
+                <div class="ed-sidebar">
+                    <ul>
+                        <li class="active"><a href="#light">1. Освещение</a></li>
+                        <li><a href="#water">2. Полив</a></li>
+                        <li><a href="#climate">3. Климат</a></li>
+                        <li><a href="#soil">4. Грунт</a></li>
+                        <li><a href="#food">5. Подкормка</a></li>
+                        <li><a href="#features">6. Особенности</a></li>
+                        <li><a href="#danger">7. Опасности</a></li>
+                    </ul>
+                </div>
+
+                <div class="ed-content">
+                    
+                    <!-- 1. Освещение -->
+                    <div class="ed-section" id="light">
+                        <div class="ed-section-header">
+                            <h2>1. Идеальное освещение</h2>
+                        </div>
+                        <div class="ed-white-box">
+                            <p><strong>Идеальное место:</strong> Южные, юго-восточные или юго-западные окна. На южном окне летом оно будет чувствовать себя по-настоящему превосходно.</p>
+                            <p>В отличие от многих других растений, притенение алоэ требуется чрезвычайно редко (в основном только если растение долго стояло в тени и не привыкло к открытому солнцу — иначе оно может сгореть).</p>
+                        </div>
+                    </div>
+
+                    <!-- 2. Полив -->
+                    <div class="ed-section" id="water">
+                        <div class="ed-section-header">
+                            <h2>2. Полив</h2>
+                        </div>
+                        <div class="ed-split-2">
+                            <div>
+                                <p style="margin-top:0; font-size:1.1rem; line-height:1.7; color:#3b423e;">
+                                    <strong>Режим:</strong> Летом поливаем алоэ редко, но обильно. Грунт должен гарантированно просохнуть между поливами. Частота: 1 раз в 2–3 недели (или даже реже). Зимой полив сокращают до 1 раза в 3-4 недели.
+                                </p>
+                            </div>
+                            <div>
+                                <div class="ed-btn">
+                                    <svg class="ed-icon-stroke" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+                                    Полив под корень или в поддон
+                                </div>
+                                <div class="ed-btn">
+                                    <svg class="ed-icon-stroke" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+                                    Редкий, но обильный пролив
+                                </div>
+                            </div>
+                        </div>
+                        <div class="ed-quote-box" style="margin-top: 30px;">
+                            <strong>Как поливать:</strong> Строго под корень или в поддон. Отстаивайте воду (она должна быть теплой) и старайтесь не лить в розетку листьев, чтобы не загнила точка роста.
+                        </div>
+                    </div>
+
+                    <!-- 3. Температура -->
+                    <div class="ed-section" id="climate">
+                        <div class="ed-section-header">
+                            <h2>3. Климат</h2>
+                        </div>
+                        <div class="ed-stats-grid">
+                            <div class="ed-stat-card">
+                                <div class="ed-stat-label">Лето</div>
+                                <div class="ed-stat-val">+22-30°C</div>
+                            </div>
+                            <div class="ed-stat-card">
+                                <div class="ed-stat-label">Зимой прохладно</div>
+                                <div class="ed-stat-val">+10-15°C</div>
+                            </div>
+                        </div>
+                        <p style="font-size: 1.1rem; color: #4a544d; padding-left: 10px;">
+                            Растение превосходно чувствует себя на свежем воздухе летом. Зимой необходимо снижать температуру, чтобы оно не вытягивалось от нехватки солнечного света (хотя может зимовать и в тепле при наличии специальной досветки).
+                        </p>
+                    </div>
+
+                    <!-- 4. Грунт -->
+                    <div class="ed-section" id="soil">
+                        <div class="ed-section-header">
+                            <h2>4. Грунт</h2>
+                        </div>
+                        <div class="ed-split-2">
+                            <div class="ed-list-styled">
+                                <div class="ed-list-item">
+                                    <div class="ed-list-num">1</div>
+                                    <div><strong>Минеральный состав:</strong> Алоэ обязательно нужен рыхлый, минеральный грунт. В нём должно быть низкое содержание органики.</div>
+                                </div>
+                                <div class="ed-list-item">
+                                    <div class="ed-list-num">2</div>
+                                    <div><strong>Готовая база:</strong> Идеален специализированный грунт для кактусов и суккулентов.</div>
+                                </div>
+                                <div class="ed-list-item">
+                                    <div class="ed-list-num">3</div>
+                                    <div><strong>Для тяжелых грунтов:</strong> Если вы используете обычный универсальный грунт, обязательно смешайте его с песком, перлитом или мелким гравием в пропорции 1:1.</div>
+                                </div>
+                            </div>
+                            <div>
+                                <img class="ed-soil-img" src="../assets/images/Алоэ2.JPG" alt="Правильный грунт для Алоэ" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 5. Подкормка -->
+                    <div class="ed-section" id="food">
+                        <div class="ed-section-header">
+                            <h2>5. Подкормка</h2>
+                        </div>
+                        <div class="ed-white-box">
+                            <p><strong>Период:</strong> Вносите удобрения только в активный период роста (весна-лето) и не чаще 1 раза в месяц.</p>
+                            <p><strong>Чем кормить:</strong> Используйте только профильные удобрения для кактусов и суккулентов (с минимальным азотом). Жестко <em>противопоказаны органические удобрения</em> (перегной, навоз) — они провоцируют т.н. «жирование», листья станут рыхлыми и треснут.</p>
+                            <p><strong>Зимой:</strong> Любые подкормки полностью исключены.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- 6. Особенности выращивания -->
+                    <div class="ed-section" id="features">
+                        <div class="ed-section-header">
+                            <h2>6. Особенности</h2>
+                        </div>
+                        <div class="ed-white-cards" style="grid-template-columns: 1fr;">
+                            <div class="ed-white-card">
+                                <strong>Целебные свойства:</strong> Сок обладает бактерицидными эффектами. Нижние (самые старые) листья можно смело срезать для лечения ран, насморка или косметических масок. Не обрезайте верхние молодые листья!
+                            </div>
+                            <div class="ed-white-card">
+                                <strong>Размножение:</strong> Легко размножается «детками» у корней или черенками (срезанный лист подсушивают пару дней и сажают прямо в песок, не поливая).
+                            </div>
+                            <div class="ed-white-card">
+                                <strong>Цветение:</strong> В помещении цветет крайне редко цветами-кистями желтого или оранжевого цвета. Необходим яркий свет и холодная зима.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 7. Что убивает -->
+                    <div class="ed-section" id="danger">
+                        <div class="ed-section-header">
+                            <h2>7. Опасности</h2>
+                        </div>
+                        <div class="ed-danger-box">
+                            <div class="ed-danger-grid">
+                                <div class="ed-danger-item">
+                                    <h4>
+                                        <svg class="ed-danger-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+                                        Перелив (Залив)
+                                    </h4>
+                                    <p>Абсолютный лидер причин гибели. Корни гниют за неделю. Спасти можно, лишь срезав и переукоренив здоровую макушку.</p>
+                                </div>
+                                <div class="ed-danger-item">
+                                    <h4>
+                                        <svg class="ed-danger-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/></svg>
+                                        Холод + Мокрая земля
+                                    </h4>
+                                    <p>Если поливать растение ледяной водой зимой или оставлять его в сырой, холодной почве, оно умрет за несколько дней.</p>
+                                </div>
+                                <div class="ed-danger-item" style="grid-column: 1 / -1; max-width: 50%;">
+                                    <h4>
+                                        <svg class="ed-danger-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                                        Грибковые заболевания
+                                    </h4>
+                                    <p>Прямое следствие переувлажнения и духоты. Поражают корневую шейку или листья (сухая/мокрая гниль).</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-col brand">
+                <div class="logo">
+                    <img src="../assets/logos/logo2.png" alt="Оранжерея Логотип" style="width: 28px; height: auto;" />
+                    <div class="logo-text">
+                        <h3>Оранжерея</h3>
+                        <p class="subtitle">Энциклопедия комнатных растений</p>
+                    </div>
+                </div>
+                <p class="footer-desc">Ваш надежный помощник в мире комнатного садоводства. Изучайте, выращивайте и наслаждайтесь красотой растений.</p>
+            </div>
+            <div class="footer-col links">
+                <h4>Категории</h4>
+                <a href="../categories/flowers.html">Цветущие</a>
+                <a href="../categories/plants.html">Декоративно-лиственные</a>
+                <a href="../categories/cactus.html">Кактусы и суккуленты</a>
+                <a href="../categories/trees.html">Плодовые</a>
+            </div>
+            <div class="footer-col contacts">
+                <h4>Контакты</h4>
+                <a href="mailto:info@orangereya.ru">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                        <polyline points="22,6 12,13 2,6"></polyline>
+                    </svg>
+                    info@orangereya.ru
+                </a>
+                <a href="#">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="22" y1="2" x2="11" y2="13"></line>
+                        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                    </svg>
+                    @orangereya_bot
+                </a>
+                <div class="socials">
+                    <a href="#">
+                        <svg width="32" height="32" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="10" y="10" width="80" height="80" rx="22"></rect>
+                            <circle cx="50" cy="50" r="20"></circle>
+                            <circle cx="74" cy="26" r="6" stroke="none" fill="currentColor"></circle>
+                        </svg>
+                    </a>
+                    <a href="#">
+                        <svg width="32" height="32" viewBox="0 0 100 100">
+                            <rect x="0" y="20" width="100" height="60" rx="15" fill="currentColor" />
+                            <polygon points="40,35 68,50 40,65" fill="#2B5233" />
+                        </svg>
+                    </a>
+                    <a href="#">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="m9.489.004.729-.003h3.564l.73.003.914.01.433.007.418.011.403.014.388.016.374.021.36.025.345.03.333.033c1.74.196 2.933.616 3.833 1.516.9.9 1.32 2.092 1.516 3.833l.034.333.029.346.025.36.02.373.025.588.012.41.013.644.009.915.004.98-.001 3.313-.003.73-.01.914-.007.433-.011.418-.014.403-.016.388-.021.374-.025.36-.03.345-.033.333c-.196 1.74-.616 2.933-1.516 3.833-.9.9-2.092 1.32-3.833 1.516l-.333.034-.346.029-.36.025-.373.02-.588.025-.41.012-.644.013-.915.009-.98.004-3.313-.001-.73-.003-.914-.01-.433-.007-.418-.011-.403-.014-.388-.016-.374-.021-.36-.025-.345-.03-.333-.033c-1.74-.196-2.933-.616-3.833-1.516-.9-.9-1.32-2.092-1.516-3.833l-.034-.333-.029-.346-.025-.36-.02-.373-.025-.588-.012-.41-.013-.644-.009-.915-.004-.98.001-3.313.003-.73.01-.914.007-.433.011-.418.014-.403.016-.388.021-.374.025-.36.03-.345.033-.333c.196-1.74.616-2.933 1.516-3.833.9-.9 2.092-1.32 3.833-1.516l.333-.034.346-.029.36-.025.373-.02.588-.025.41-.012.644-.013.915-.009ZM6.79 7.3H4.05c.13 6.24 3.25 9.99 8.72 9.99h.31v-3.57c2.01.2 3.53 1.67 4.14 3.57h2.84c-.78-2.84-2.83-4.41-4.11-5.01 1.28-.74 3.08-2.54 3.51-4.98h-2.58c-.56 1.98-2.22 3.78-3.8 3.95V7.3H10.5v6.92c-1.6-.4-3.62-2.34-3.71-6.92Z" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Оранжерея. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script src="../assets/js/main.js"></script>
+</body>
+
+</html>
